@@ -1,5 +1,7 @@
 Clone the Git Repository
 
+-----------------------------------------------
+
 Then NPM install needed node modules as follows:
 
 'npm install express'
@@ -19,3 +21,19 @@ Then NPM install needed node modules as follows:
 'npm install connect-ensure-login'
 
 'npm install jshashes'
+
+------------------------------------------------
+
+Install MongoDB Community Edition
+
+After install and MongoDB service start, enter "mongosh" on the command line
+
+Type "use secure-rest-api" to create the secure-rest-api database
+
+Then create a db admin user by typing the following:
+
+" db.createUser({user: 'restApiAdmin', pwd: 'EFIOljefl3784', roles: [{role: 'dbAdmin', db: 'secure-rest-api'}]}) "
+
+Then type "db.createCollection('users')"
+
+Then type "db.createCollection('hashes')"
