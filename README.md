@@ -32,7 +32,11 @@ Type "use secure-rest-api" to create the secure-rest-api database
 
 Then create a db admin user by typing the following:
 
+"use admin"
+
 " db.createUser({user: 'restApiAdmin', pwd: 'EFIOljefl3784', roles: [{role: 'dbAdmin', db: 'secure-rest-api'}]}) "
+
+Then type "use secure-rest-api"
 
 Then type "db.createCollection('users')"
 
