@@ -37,3 +37,10 @@ Then create a db admin user by typing the following:
 Then type "db.createCollection('users')"
 
 Then type "db.createCollection('hashes')"
+
+
+--------------------------------------------------
+
+Exit Mongosh
+
+And Type "node HelloWorld-ExpressServer.js" from the command line from the root directory of this GIT repository
