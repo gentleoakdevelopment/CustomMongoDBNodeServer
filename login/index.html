@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local-based Authentication</title>
+    <script>
+        function addRequestedURL() {
+            let params = new URLSearchParams(window.location.search);
+            let urlParam;
+            if(params.has('url')) {
+                // alert(params.get('url'));
+                urlParam = document.getElementById('requestedURL');
+                urlParam.value = params.get('url');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", addRequestedURL);
+    </script>
+</head>
+<body>
+    <form action="/signin" method="post">
+        Username:<br/>
+        <input type="text" name="username" placeholder="Your Username" required /><br/><br/>
+        Password<br/>
+        <input type="password" name="password" placeholder="Your Password" requried><br/><br/>
+        <input id="requestedURL" type="hidden" name="requestedURL" value="">
+        <input type="submit" value="signin" />
+    </form>
+</body>
+</html>
