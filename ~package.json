@@ -1,13 +1,13 @@
 {
   "name": "custom-express-server",
   "version": "1.0.0",
-  "description": "",
+  "description": "Custom MongoDB Node Server",
   "main": "ExpressRoutesServer.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Giles Peng",
   "license": "ISC",
   "dependencies": {
     "bcrypt": "^5.0.1",
@@ -33,5 +33,13 @@
   "devDependencies": {
     "@types/express": "^4.17.13",
     "twig": "^1.15.4"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gentleoakdevelopment/CustomMongoDBNodeServer.git#master"
+  },
+  "bugs": {
+    "url": "https://github.com/gentleoakdevelopment/CustomMongoDBNodeServer/issues"
+  },
+  "homepage": "https://github.com/gentleoakdevelopment/CustomMongoDBNodeServer/tree/master#readme"
 }

@@ -4,8 +4,8 @@ let f = require('util').format;
 let assert = require('assert');
 
 let user = encodeURIComponent('restApiAdmin');
-let password = encodeURIComponent('warreng');
-var authDB = "secure-rest-api";
+let password = encodeURIComponent('EFIOljefl3784');
+var authDB = "admin";
 
 let mongodbConnectURL = f('mongodb://%s:%s@localhost:27017/%s', user, password, authDB);
 let mongoConnection = new mongoClient(mongodbConnectURL);
