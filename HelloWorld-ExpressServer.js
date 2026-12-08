@@ -473,7 +473,7 @@ app.post('/myaccount', requireAuth, function(req, res) {
     res.sendFile(__dirname + "/login/views/myaccount.html");
 })
 
-app.get('/loggedin', function (req, res) {1
+app.get('/loggedin', function (req, res) {
         res.sendFile(__dirname + '/login/views/logged-in.html');
     })
 
