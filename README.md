@@ -1,50 +1,83 @@
-Clone the Git Repository
+# Custom MongoDB Node Server
 
------------------------------------------------
+This project is an Express server that connects to a local MongoDB database.
 
-Then NPM install needed node modules as follows:
+## Prerequisites
 
-'npm install express'
+Install Git and a current Node.js LTS release (npm is included with Node.js):
 
-'npm install multer'
+- [Node.js downloads](https://nodejs.org/en/download)
+- [Git downloads](https://git-scm.com/downloads)
 
-'npm install express-session'
+Verify the installations:
 
-'npm install passport'
+```sh
+node --version
+npm --version
+git --version
+```
 
-'npm install passport-local'
+## Install MongoDB Community Edition
 
-'npm install bcrypt'
+Install MongoDB Community Edition for your operating system by following the
+[official MongoDB installation instructions](https://www.mongodb.com/docs/manual/administration/install-community/).
+Start the MongoDB service and leave it running while using this application. The
+server expects MongoDB at `localhost:27017`.
 
-'npm install mongodb'
+## Install mongosh
 
-'npm install connect-ensure-login'
+`mongosh` is the MongoDB command-line shell and is installed separately from
+MongoDB Community Edition. Follow the [official mongosh installation
+instructions](https://www.mongodb.com/docs/mongodb-shell/install/), then verify
+it is available:
 
-'npm install jshashes'
+```sh
+mongosh --version
+```
 
-------------------------------------------------
+## Download and install the server
 
-Install MongoDB Community Edition
+Clone this repository and install the dependencies recorded in the lockfile:
 
-After install and MongoDB service start, enter "mongosh" on the command line
+```sh
+git clone https://github.com/gentleoakdevelopment/CustomMongoDBNodeServer.git
+cd CustomMongoDBNodeServer
+npm ci
+```
 
-Type "use secure-rest-api" to create the secure-rest-api database
+## Create the application database and user
 
-Then create a db admin user by typing the following:
+Open `mongosh` while MongoDB is running. Create a MongoDB user in the `admin`
+authentication database with read/write access to the application's database:
 
-"use admin"
+```javascript
+use admin
+db.createUser({
+  user: "restApiAdmin",
+  pwd: passwordPrompt(),
+  roles: [{ role: "readWrite", db: "secure-rest-api" }]
+})
+```
 
-" db.createUser({user: 'restApiAdmin', pwd: 'EFIOljefl3784', roles: [{role: 'dbAdmin', db: 'secure-rest-api'}]}) "
+Use the same username and password in `model/mongodb-connect.js`, which contains
+the connection settings used by the server. Do not commit real passwords to the
+repository.
 
-Then type "use secure-rest-api"
+Create the collections used by the application:
 
-Then type "db.createCollection('users')"
+```javascript
+use secure-rest-api
+db.createCollection("users")
+db.createCollection("hashes")
+```
 
-Then type "db.createCollection('hashes')"
+## Run the Express server
 
+From the repository root, start the example server:
 
---------------------------------------------------
+```sh
+node HelloWorld-ExpressServer.js
+```
 
-Exit Mongosh
-
-And Type "node HelloWorld-ExpressServer.js" from the command line from the root directory of this GIT repository
+It listens on [http://localhost:3000](http://localhost:3000). Keep MongoDB
+running in the background while the Express server is running.
