@@ -272,12 +272,20 @@ function requireAuth(req, res, next) {
                 // req.body = {"path": requestedRoute};
                 // lastRequestedURLs[guestCount++] = requestedRoute;
                 // console.log(req);
-                res.redirect(307, '/?url=' + requestedRoute);
+                let loginURL = new URLSearchParams({ error: "invalid" });
+                if (requestedRoute) {
+                    loginURL.set("url", requestedRoute);
+                }
+                res.redirect(303, '/login?' + loginURL.toString());
             }
         }).catch(err => {
             console.log("Error: Incorrect Username or Password.");
             console.log(err);
-            res.redirect('/');
+            let loginURL = new URLSearchParams({ error: "invalid" });
+            if (requestedRoute) {
+                loginURL.set("url", requestedRoute);
+            }
+            res.redirect(303, '/login?' + loginURL.toString());
         });
     }
 

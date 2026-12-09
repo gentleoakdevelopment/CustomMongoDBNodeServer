@@ -9,6 +9,9 @@
         function addRequestedURL() {
             let params = new URLSearchParams(window.location.search);
             let urlParam;
+            if(params.get('error') === 'invalid') {
+                document.getElementById('login-error').hidden = false;
+            }
             if(params.has('url')) {
                 // alert(params.get('url'));
                 urlParam = document.getElementById('requestedURL');
@@ -20,11 +23,12 @@
     </script>
 </head>
 <body>
+    <p id="login-error" role="alert" hidden>Login failed. Please re-enter a valid username and password.</p>
     <form action="/signin" method="post">
         Username:<br/>
         <input type="text" name="username" placeholder="Your Username" required /><br/><br/>
         Password<br/>
-        <input type="password" name="password" placeholder="Your Password" requried><br/><br/>
+        <input type="password" name="password" placeholder="Your Password" required><br/><br/>
         <input id="requestedURL" type="hidden" name="requestedURL" value="">
         <input type="submit" value="signin" />
     </form>
