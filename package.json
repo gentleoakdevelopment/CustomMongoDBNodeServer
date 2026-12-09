@@ -4,13 +4,13 @@
   "description": "Custom MongoDB Node Server",
   "main": "ExpressRoutesServer.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest"
   },
   "keywords": [],
   "author": "Giles Peng",
   "license": "ISC",
   "dependencies": {
-    "bcrypt": "^5.0.1",
+    "bcrypt": "^6.0.0",
     "body-parser": "^1.20.0",
     "bson": "^4.6.1",
     "bson-ext": "^4.0.2",
@@ -34,6 +34,7 @@
   },
   "devDependencies": {
     "@types/express": "^4.17.13",
+    "jest": "^30.5.2",
     "twig": "^1.15.4"
   },
   "repository": {
