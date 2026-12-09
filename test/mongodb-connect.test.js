@@ -1,29 +1,29 @@
 const mongodb = require('../model/mongodb-connect');
-
-const testUsers = [
-    ['gilesj', 'costcoiswonderful'],
-    ['jy', 'ginandjuice'],
-    ['gp', 'soldierboydenglass'],
-    ['lp', 'recordsarenicelikesugarandspice'],
-    ['nl', 'thefaultinourstars'],
-    ['va', 'guiltyornotguilty'],
-    ['ca', 'thereisnotlifewithoutfood'],
-    ['kg', 'mlbpitcher'],
-];
+const testUsers = require('./test-users');
 
 let dbConnection;
+const usersCreatedByTest = [];
 
 beforeAll(async () => {
     dbConnection = await mongodb.dbConnect();
 
     for (const [username, password] of testUsers) {
-        await mongodb.addUser(dbConnection, username, password);
+        const existingUser = await dbConnection.collection('users').findOne({username});
+        if (existingUser) {
+            const result = await mongodb.checkPassword(dbConnection, username, password);
+            if (!result || result.valid !== true) {
+                throw new Error(`Jest user "${username}" already exists with different credentials.`);
+            }
+        } else {
+            await mongodb.addUser(dbConnection, username, password);
+            usersCreatedByTest.push([username, password]);
+        }
     }
 });
 
 afterAll(async () => {
     if (dbConnection) {
-        for (const [username, password] of testUsers) {
+        for (const [username, password] of usersCreatedByTest) {
             await mongodb.removeUser(dbConnection, username, password);
         }
         await mongodb.closeDb();

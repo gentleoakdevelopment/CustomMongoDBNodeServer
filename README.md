@@ -71,6 +71,19 @@ db.createCollection("users")
 db.createCollection("hashes")
 ```
 
+## Seed the Jest test users
+
+With MongoDB running and the application database configured, seed the login
+credentials used by the Jest tests:
+
+```sh
+npm run seed:test-users
+```
+
+The command is safe to rerun when the existing Jest user credentials match. It
+will stop with an error if a fixture username already exists with different
+credentials. These are test-only accounts; do not use them in production.
+
 ## Run the Express server
 
 From the repository root, start the example server:

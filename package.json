@@ -4,7 +4,8 @@
   "description": "Custom MongoDB Node Server",
   "main": "ExpressRoutesServer.js",
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "seed:test-users": "node scripts/seed-jest-users.js"
   },
   "keywords": [],
   "author": "Giles Peng",
